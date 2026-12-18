@@ -14,6 +14,8 @@ entries to DataFrame columns.
 
 FastaFrames requires Python 3.12 or later.
 
+Try it in the browser, no install needed: [fastaframes.streamlit.app](https://fastaframes.streamlit.app/).
+
 ## Installation
 
 ```sh
