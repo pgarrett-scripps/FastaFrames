@@ -208,28 +208,30 @@ from fastaframes.fastaframes import _fasta_str_to_entry, to_df
                 "unique_identifier": "UniRef90_P69905",
                 "entry_name": None,
                 "protein_name": "Hemoglobin subunit alpha",
-                "organism_name": "Primates",
-                "organism_identifier": "9443",
+                "organism_name": None,
+                "organism_identifier": None,
                 "gene_name": None,
                 "protein_existence": None,
                 "sequence_version": None,
                 "protein_sequence": "",
                 "additional_fields": {
                     "n": "12",
+                    "Tax": "Primates",
+                    "TaxID": "9443",
                     "RepID": "HBA_HUMAN",
                 },
             },
         ),
         (
-            # An Ensembl pep defline carrying gene_symbol:, which is the field fastatacular
-            # 1.4.0 began reading into gene_name. gene: and transcript: hold Ensembl ids,
-            # which no column takes, so they stay in the description only.
+            # An Ensembl pep defline: gene_symbol: is read into gene_name and description:
+            # into protein_name. gene: and transcript: hold Ensembl ids, which no column
+            # takes, so they stay in raw_header only.
             ">ENSP00000322421.5 pep chromosome:GRCh38:16:176680:177522:1 gene:ENSG00000206172.8 transcript:ENST00000320868.9 gene_biotype:protein_coding transcript_biotype:protein_coding gene_symbol:HBA1 description:hemoglobin subunit alpha 1",
             {
                 "db": None,
                 "unique_identifier": "ENSP00000322421.5",
                 "entry_name": None,
-                "protein_name": "pep chromosome:GRCh38:16:176680:177522:1 gene:ENSG00000206172.8 transcript:ENST00000320868.9 gene_biotype:protein_coding transcript_biotype:protein_coding gene_symbol:HBA1 description:hemoglobin subunit alpha 1",
+                "protein_name": "hemoglobin subunit alpha 1",
                 "organism_name": None,
                 "organism_identifier": None,
                 "gene_name": "HBA1",
@@ -266,11 +268,15 @@ def test_to_df_non_uniprot_headers():
     assert df.loc[0, "organism_name"] == "Homo sapiens"
     assert pd.isna(df.loc[0, "organism_identifier"])
 
-    # UniRef: Tax= and TaxID= fill both organism columns.
-    assert df.loc[1, "organism_name"] == "Primates"
-    assert df.loc[1, "organism_identifier"] == "9443"
+    # UniRef: Tax= and TaxID= are the cluster's lowest common taxon, not the organism of the
+    # sequence, so they stay in additional_fields.
+    assert pd.isna(df.loc[1, "organism_name"])
+    assert pd.isna(df.loc[1, "organism_identifier"])
+    assert df.loc[1, "additional_fields"] == {"n": "12", "Tax": "Primates", "TaxID": "9443", "RepID": "HBA_HUMAN"}
 
-    # Ensembl: no organism in the defline, and gene_name comes from gene_symbol:.
+    # Ensembl: no organism in the defline, gene_name comes from gene_symbol: and
+    # protein_name from description:.
     assert pd.isna(df.loc[2, "organism_name"])
     assert pd.isna(df.loc[2, "organism_identifier"])
     assert df.loc[2, "gene_name"] == "HBA1"
+    assert df.loc[2, "protein_name"] == "hemoglobin subunit alpha 1"

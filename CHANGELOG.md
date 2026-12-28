@@ -6,11 +6,23 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- Requires `fastatacular>=1.4,<2`, up from `>=1.3,<2`. fastatacular 1.4.0 added
-  bare-accession parsing, so a RefSeq, Ensembl or UniRef header produced different
-  `organism_name` and `organism_identifier` columns at the two ends of the old range:
-  `>NP_000549.1 hemoglobin subunit alpha [Homo sapiens]` gave `organism_name` of `None`
-  under 1.3.0 and `"Homo sapiens"` under 1.4.1.
+- Requires `fastatacular>=1.5.2,<2`, up from `>=1.3,<2`. The columns read from
+  non-UniProtKB headers depended on which fastatacular was installed; they are now:
+  - UniRef: `organism_name` and `organism_identifier` are `None`, and `Tax` and `TaxID`
+    are in `additional_fields`. fastatacular 1.4.0 to 1.5.1 put them in the organism
+    columns, but they name the lowest common taxon of the cluster, not the organism of
+    the sequence.
+  - Ensembl `pep`: `protein_name` is the `description:` value instead of the whole
+    header text after the identifier, and `gene_name` is the `gene_symbol:` value
+    (`None` before 1.4.0). A header without `description:` keeps the whole text.
+  - RefSeq: `organism_name` is the trailing `[organism]` (`None` before 1.4.0).
+
+  Unedited headers are still written back byte for byte. A DataFrame or CSV of UniRef or
+  Ensembl entries saved with fastatacular 1.5.1 or older should be read again from its
+  FASTA file: its old values count as edits, so `to_fasta` writes a UniRef
+  header with `OS=`/`OX=` in place of `Tax=`/`TaxID=`, and raises
+  `fastatacular.FastaWriteError` for an Ensembl `pep` entry with a
+  `description:`.
 
 ## [2.0.0]
 

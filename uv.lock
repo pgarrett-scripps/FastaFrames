@@ -36,7 +36,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastatacular", specifier = ">=1.4,<2" },
+    { name = "fastatacular", specifier = ">=1.5.2,<2" },
     { name = "pandas", specifier = ">=2.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.9" },
@@ -46,11 +46,11 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "fastatacular"
-version = "1.4.1"
+version = "1.5.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ca/ec/e33244892aca51408a33e29ac9671d54507d07e9db7a61429f7700d6e227/fastatacular-1.4.1.tar.gz", hash = "sha256:0249a956a9a0f5dbdd9f0abd8d554db8251af450a35c38d1567c6940af2de617", size = 165937, upload-time = "2026-11-07T18:30:47.592Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a4/e0/f2ff5cd17c9e6e2b38a34f996e568ce37b078ad58496378366e08684a1ee/fastatacular-1.5.2.tar.gz", hash = "sha256:eac20a621ed514da864c7263a8ff09911c45ceb0949e0f6ba1e29d918de81984", size = 184774, upload-time = "2026-12-28T06:03:44.032Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/a0/293f4b38a6f1570d4f451f6f6521b6d4a964e3d4367d6d3f4990822df652/fastatacular-1.4.1-py3-none-any.whl", hash = "sha256:3f8ac05395e312c463730ba312d9e41ec0d320ea8a7ce54e933b6fa8a3c6e551", size = 117899, upload-time = "2026-11-07T18:30:46.323Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/8c/cf547d94bf650803d9dbb5b3e76959fb7836ee6a3ee52027bf42296b1443/fastatacular-1.5.2-py3-none-any.whl", hash = "sha256:18b3c9c95dc9a80f04ddb5cff36ee037f110f1b959f647f33aa7d5ca053bb58f", size = 124189, upload-time = "2026-12-28T06:03:42.713Z" },
 ]
 
 [[package]]
